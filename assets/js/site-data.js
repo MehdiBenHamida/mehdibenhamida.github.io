@@ -47,44 +47,58 @@ window.siteData = {
   ],
   projects: [
     {
-      title: "LLM API Orchestration Platform",
-      meta: "Mindee · FastAPI · AI integrations",
-      description: "Backend services for orchestrating LLM providers, enabling scalable AI-powered workflows with strong API boundaries.",
-      tags: ["FastAPI", "OpenAI", "Anthropic", "Backend"],
-      url: "portfolio/llm-api-orchestration.html",
-      linkLabel: "View project"
+      title: "Toyota Car Portal",
+      meta: "Python · Flask · Data visualization",
+      description: "A responsive Flask portal for Toyota Connected Services data, including vehicle telemetry, trip history, charts, health status, and demo mode.",
+      tags: ["Flask", "APIs", "Charts"],
+      url: "https://github.com/MehdiBenHamida/ToyotaCarPortal",
+      linkLabel: "View on GitHub",
+      external: true
     },
     {
-      title: "Event-Driven Service Discovery",
-      meta: "Mindee · Domain-driven design",
-      description: "A service discovery redesign that moved away from database coupling toward lighter event-driven coordination.",
-      tags: ["DDD", "Events", "Scalability"],
-      url: "portfolio/event-driven-service-discovery.html",
-      linkLabel: "View project"
+      title: "FastAPI Webhook Logger",
+      meta: "FastAPI · SQLite · SQLAlchemy",
+      description: "A webhook logging service that persists request payloads and headers, exposes an API, and provides a searchable Bootstrap interface.",
+      tags: ["FastAPI", "SQLite", "Webhooks"],
+      url: "https://github.com/MehdiBenHamida/BasicWebhooksLogger",
+      linkLabel: "View on GitHub",
+      external: true
     },
     {
-      title: "Gorgias Phone Platform Refactoring",
-      meta: "Gorgias · Reliability · Migration",
-      description: "A large refactor focused on reliability, reduced degradation, and zero-downtime migration for a production phone solution.",
-      tags: ["Refactoring", "Migration", "Reliability"],
-      url: "portfolio/gorgias-phone-refactoring.html",
-      linkLabel: "View project"
+      title: "URL Shortener API",
+      meta: "FastAPI · Docker · Alembic",
+      description: "A containerized URL-shortening API with database migrations and a dedicated test environment for repeatable development.",
+      tags: ["FastAPI", "Docker", "Testing"],
+      url: "https://github.com/MehdiBenHamida/urlShortner",
+      linkLabel: "View on GitHub",
+      external: true
     },
     {
-      title: "YOOTEL Information System",
-      meta: "Yootel · Microservices · Data platform",
-      description: "A microservices-based information system with dashboards, billing, service configuration, and centralized data workflows.",
-      tags: ["Microservices", "Data", "CI/CD"],
-      url: "portfolio/yootel-information-system.html",
-      linkLabel: "View project"
+      title: "CO2 Data Platform",
+      meta: "Python · Django · Pandas",
+      description: "A data project combining Django and Pandas workflows to populate and calculate CO2 information for France.",
+      tags: ["Django", "Pandas", "Data"],
+      url: "https://github.com/MehdiBenHamida/CO2_",
+      linkLabel: "View on GitHub",
+      external: true
     },
     {
-      title: "Data Mining Workflow Platform",
-      meta: "Integration Objects · Spark · Workflow orchestration",
-      description: "A platform for configuring, sequencing, and executing large-scale data mining workflows on clustered infrastructure.",
-      tags: ["Spark", "Algorithms", "Workflow"],
-      url: "portfolio/data-mining-platform.html",
-      linkLabel: "View project"
+      title: "Devenir Français",
+      meta: "JavaScript · Civic education",
+      description: "An interactive application to help users prepare for the French nationality interview.",
+      tags: ["JavaScript", "Education", "UX"],
+      url: "https://github.com/MehdiBenHamida/DevinirFran-ais",
+      linkLabel: "View on GitHub",
+      external: true
+    },
+    {
+      title: "Test Civique",
+      meta: "JavaScript · Learning tool",
+      description: "A quiz application for practicing the French civic test, built as a focused and accessible learning experience.",
+      tags: ["JavaScript", "Quiz", "Civic tech"],
+      url: "https://github.com/MehdiBenHamida/Test-Civique",
+      linkLabel: "View on GitHub",
+      external: true
     }
   ],
   books: [

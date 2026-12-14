@@ -641,6 +641,53 @@ button,
   opacity: 0.6;
 }
 
+.portfolio-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.portfolio-list .content-card {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.portfolio-list .content-card:hover {
+  transform: none;
+  border-color: var(--line);
+}
+
+.portfolio-list .content-card-meta,
+.portfolio-list .content-card h3,
+.portfolio-list .content-card p {
+  margin-bottom: 0.35rem;
+}
+
+.portfolio-list .tag-row {
+  grid-column: 2;
+}
+
+.portfolio-list .content-card-footer {
+  grid-column: 3;
+  grid-row: 1 / span 3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.portfolio-list .content-card-footer .content-card-date {
+  display: none;
+}
+
 .contact-label {
   display: block;
   margin: 0 0 0.4rem;
@@ -1218,6 +1265,21 @@ code {
   .contact-grid,
   .resume-layout {
     grid-template-columns: 1fr;
+  }
+
+  .portfolio-list .content-card {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .portfolio-list .tag-row,
+  .portfolio-list .content-card-footer {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .portfolio-list .content-card-footer {
+    margin-top: 0.35rem;
   }
 
   .resume-banner,
