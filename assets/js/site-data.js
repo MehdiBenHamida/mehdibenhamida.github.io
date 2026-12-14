@@ -1,37 +1,48 @@
 window.siteData = {
   articles: [
     {
-      title: "FastAPI Patterns that Scale",
-      meta: "FastAPI · Architecture",
-      description: "A practical guide to organizing routers, dependencies, validation, and error handling as services grow.",
-      tags: ["FastAPI", "Python", "APIs"],
-      url: "articles/fastapi-patterns.html",
+      title: "Building Reliable AI Backends",
+      meta: "AI infrastructure · Reliability",
+      description: "A production-minded guide to evaluation, guardrails, observability, and cost controls for backend systems that depend on generative AI.",
+      tags: ["AI", "Backend", "Reliability"],
+      url: "articles/reliable-ai-backends.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/fastapi-patterns.svg",
-      date: "2025-05-12",
-      readTime: "6 min read"
+      cover: "assets/img/covers/article-cover.svg",
+      date: "2026-12-14",
+      readTime: "8 min read"
     },
     {
-      title: "Practical Python Project Structure",
-      meta: "Python · Maintainability",
-      description: "A clear structure for medium-sized Python services that keeps domain logic, infrastructure, and tests aligned.",
-      tags: ["Python", "Architecture", "Testing"],
-      url: "articles/python-project-structure.html",
+      title: "Building Production RAG Systems",
+      meta: "Retrieval · Data architecture",
+      description: "Why reliable retrieval-augmented generation depends on data contracts, hybrid search, freshness, and measurable grounding.",
+      tags: ["RAG", "Search", "Data"],
+      url: "articles/production-rag-systems.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/python-project-structure.svg",
-      date: "2025-04-03",
-      readTime: "5 min read"
+      cover: "assets/img/covers/article-cover.svg",
+      date: "2026-11-18",
+      readTime: "7 min read"
     },
     {
-      title: "Observability for Backend Services",
-      meta: "Monitoring · Reliability",
-      description: "How to combine logs, metrics, and traces so production behavior becomes easier to understand and improve.",
-      tags: ["Observability", "Logging", "Tracing"],
-      url: "articles/observability-backend.html",
+      title: "Orchestrating Agentic Workflows",
+      meta: "Agents · Distributed systems",
+      description: "A practical architecture for long-running AI workflows with durable state, bounded tools, human approval, and replayable execution.",
+      tags: ["Agents", "Workflows", "Reliability"],
+      url: "articles/agentic-workflows.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/observability-backend.svg",
-      date: "2025-02-18",
-      readTime: "5 min read"
+      cover: "assets/img/covers/article-cover.svg",
+      date: "2026-10-06",
+      readTime: "8 min read"
+    },
+    {
+      title: "The AI Inference Platform",
+      meta: "Inference · Platform engineering",
+      description: "The platform capabilities teams need to serve multiple models safely while controlling latency, capacity, and operational cost.",
+      tags: ["Inference", "Platform", "SRE"],
+      url: "articles/ai-inference-platform.html",
+      linkLabel: "Read article",
+      cover: "assets/img/covers/article-cover.svg",
+      date: "2026-08-21",
+      readTime: "7 min read"
     }
   ],
   projects: [

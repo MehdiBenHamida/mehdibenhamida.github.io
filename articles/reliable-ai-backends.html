@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building Reliable AI Backends | Mehdi Ben Hamida</title>
+  <meta
+    name="description"
+    content="How to design AI backends that remain reliable, measurable, safe, and economically sustainable in production."
+  />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary">
+      <a class="brand" href="../index.html">Mehdi Ben Hamida</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul id="site-nav" class="nav-links">
+        <li><a href="../index.html">About</a></li>
+        <li><a href="../articles.html">Articles</a></li>
+        <li><a href="../portfolio.html">Portfolio</a></li>
+        <li><a href="../books.html">Books</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="page-shell page-section">
+    <article class="article">
+      <header class="article-header">
+        <a class="article-back" href="../articles.html">&larr; Articles</a>
+        <ul class="article-tags">
+          <li>AI</li>
+          <li>Backend</li>
+          <li>Reliability</li>
+        </ul>
+        <h1>Building Reliable AI Backends</h1>
+        <p class="article-lead">
+          The difficult part of an AI product is not calling a model. It is building the
+          backend around that call so the system remains useful when the model is uncertain,
+          the provider is degraded, traffic spikes, and costs matter.
+        </p>
+        <div class="article-byline">
+          <img class="article-avatar" src="../assets/img/profile-picture.jpg" alt="Mehdi Ben Hamida" width="48" height="48" />
+          <div>
+            <p class="article-author">Mehdi Ben Hamida</p>
+            <p class="article-byline-meta">
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+              <span class="dot">·</span> 8 min read
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <figure class="article-cover">
+        <img src="../assets/img/covers/article-cover.svg" alt="Abstract cover illustration for Building Reliable AI Backends" />
+      </figure>
+
+      <div class="article-body">
+        <section>
+          <h2>AI is a distributed-systems problem</h2>
+          <p>
+            A model request introduces a dependency with variable latency, changing behavior,
+            finite context, and an external failure domain. Treating it like an ordinary
+            database call produces fragile products: requests time out, retries multiply
+            spend, and a plausible answer is mistaken for a correct one.
+          </p>
+          <p>
+            A robust design starts with a clear contract. The backend owns authentication,
+            authorization, input limits, retrieval, tool permissions, timeouts, and response
+            validation. The model is one component inside that boundary, not the boundary itself.
+          </p>
+        </section>
+
+        <section>
+          <h2>Measure outcomes, not just tokens</h2>
+          <p>
+            Token counts and provider latency are useful infrastructure signals, but they do
+            not tell you whether a feature works. Define a small evaluation set from real user
+            tasks and score the properties that matter: factuality, task completion, citation
+            quality, refusal behavior, and acceptable latency. Run it in CI for prompt and
+            retrieval changes, then sample production traffic for drift.
+          </p>
+          <p>
+            Keep evaluation data versioned and separate from implementation code. A release
+            should be explainable as a measurable change, such as higher grounded-answer
+            accuracy at the same p95 latency, rather than a subjective claim that the prompt
+            feels better.
+          </p>
+        </section>
+
+        <section>
+          <h2>Make unsafe behavior difficult by construction</h2>
+          <p>
+            Prompt instructions are not an authorization system. Enforce access to tools and
+            data in ordinary backend code, using the authenticated user and the requested
+            operation. Give each tool a narrow schema, validate arguments before execution,
+            and require explicit confirmation for irreversible actions. Retrieved text must
+            be treated as untrusted data because it can contain instructions designed to
+            redirect the model.
+          </p>
+          <p>
+            The response path also needs a contract. Parse structured output against a schema,
+            reject invalid results, and return a useful typed error or a safe fallback. This
+            turns silent model drift into an observable backend failure instead of shipping
+            malformed data to downstream systems.
+          </p>
+        </section>
+
+        <section>
+          <h2>Design for degradation and cost control</h2>
+          <p>
+            Set a deadline for the complete request and reserve part of it for your own
+            business logic. Use bounded retries with jitter only for retryable failures; never
+            retry a timed-out generation indefinitely. A provider adapter should expose
+            normalized errors and support a deliberate fallback, such as a smaller model,
+            cached result, retrieval-only answer, or a clear unavailable response.
+          </p>
+          <p>
+            Cost controls belong in the request path. Cap input and output tokens, select a
+            model by task complexity, cache stable work, and attach a budget to each tenant or
+            workflow. Record model, token usage, latency, cache status, and outcome together.
+            That makes cost a controllable engineering metric rather than an invoice surprise.
+          </p>
+        </section>
+
+        <section>
+          <h2>Ship a feedback loop, not a demo</h2>
+          <p>
+            Production AI systems improve when failures become learning signals. Store the
+            minimum trace needed to investigate a request while redacting sensitive content
+            and applying a retention policy. Connect user feedback and support incidents to
+            the evaluation set. Review regressions before changing prompts or models again.
+          </p>
+          <p>
+            The durable advantage is not access to a particular model. It is the backend
+            discipline around uncertainty: explicit contracts, measurable quality, bounded
+            failure modes, and feedback that compounds. Those properties let a team adopt
+            better models without rebuilding the product every time the model layer changes.
+          </p>
+        </section>
+      </div>
+
+      <footer class="article-footer">
+        <a class="button button-secondary" href="../articles.html">&larr; Back to all articles</a>
+      </footer>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p>&copy; <span data-current-year></span> Mehdi Ben Hamida</p>
+      <a href="../articles.html">Back to articles</a>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site-data.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

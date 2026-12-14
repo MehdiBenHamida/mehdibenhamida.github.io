@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building Production RAG Systems | Mehdi Ben Hamida</title>
+  <meta name="description" content="How to design retrieval-augmented generation systems with reliable data, measurable grounding, and production-grade freshness." />
+  <link rel="stylesheet" href="../assets/css/styles.css" />
+  <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><nav class="nav-shell" aria-label="Primary">
+    <a class="brand" href="../index.html">Mehdi Ben Hamida</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <ul id="site-nav" class="nav-links"><li><a href="../index.html">About</a></li><li><a href="../articles.html">Articles</a></li><li><a href="../portfolio.html">Portfolio</a></li><li><a href="../books.html">Books</a></li><li><a href="../resume.html">Resume</a></li><li><a href="../contact.html">Contact</a></li></ul>
+  </nav></header>
+  <main id="main" class="page-shell page-section"><article class="article">
+    <header class="article-header"><a class="article-back" href="../articles.html">&larr; Articles</a><ul class="article-tags"><li>RAG</li><li>Search</li><li>Data</li></ul>
+      <h1>Building Production RAG Systems</h1>
+      <p class="article-lead">Retrieval-augmented generation is often presented as a prompt pattern. In production, it is a data platform whose quality determines whether the model can be trusted.</p>
+      <div class="article-byline"><img class="article-avatar" src="../assets/img/profile-picture.jpg" alt="Mehdi Ben Hamida" width="48" height="48" /><div><p class="article-author">Mehdi Ben Hamida</p><p class="article-byline-meta"><time datetime="2026-11-18">Nov 18, 2026</time><span class="dot">·</span> 7 min read</p></div></div>
+    </header>
+    <figure class="article-cover"><img src="../assets/img/covers/article-cover.svg" alt="Abstract cover illustration for Building Production RAG Systems" /></figure>
+    <div class="article-body">
+      <section><h2>Start with a data contract</h2><p>Documents need an owner, source identifier, access policy, effective date, and deletion path before they enter an index. Without those fields, a retrieval system can return content that is technically relevant but unauthorized, stale, or impossible to explain.</p><p>Ingestion should be idempotent and observable. Keep a versioned representation of the source, chunking policy, embedding model, and indexing timestamp. This makes re-indexing safe and lets the team answer why a particular passage was available to a user.</p></section>
+      <section><h2>Retrieval is a ranking problem</h2><p>Vector similarity is useful for semantic recall, but it is not a complete search strategy. Hybrid retrieval combines lexical matching with embeddings, while metadata filters enforce tenant, language, product, and time boundaries before generation.</p><p>Use a reranker when the candidate set is broad, then pass only the smallest evidence set that can answer the question. More context is not automatically better: irrelevant passages increase latency and give the model more opportunities to combine incompatible facts.</p></section>
+      <section><h2>Freshness and access are runtime concerns</h2><p>A nightly index is not enough for pricing, inventory, permissions, or operational data. Classify sources by freshness requirement and choose a strategy for each: event-driven updates, bounded staleness, or direct lookup for authoritative values.</p><p>Authorization must happen before retrieval results reach the model. Filtering after generation is too late because the model may already have summarized restricted content. Treat every retrieved chunk as data with an explicit access scope.</p></section>
+      <section><h2>Evaluate grounding directly</h2><p>Measure retrieval recall and answer quality separately. A correct answer can come from the model's prior knowledge even when retrieval failed, while a fluent answer can hide that the right document was never found. Evaluation sets should include ambiguous questions, outdated documents, missing answers, and permission boundaries.</p><p>Require citations or source references where users need to verify claims, and define an abstention behavior for unsupported questions. A useful system knows when its evidence is insufficient.</p></section>
+      <section><h2>The durable architecture</h2><p>The strongest RAG systems make data lineage, access control, freshness, and evaluation first-class backend capabilities. The model generates the response, but the platform determines what evidence it can see and whether that evidence is fit for use.</p></section>
+    </div>
+    <footer class="article-footer"><a class="button button-secondary" href="../articles.html">&larr; Back to all articles</a></footer>
+  </article></main>
+  <footer class="site-footer"><div class="page-shell footer-inner"><p>&copy; <span data-current-year></span> Mehdi Ben Hamida</p><a href="../articles.html">Back to articles</a></div></footer>
+  <script src="../assets/js/site-data.js"></script><script src="../assets/js/main.js"></script>
+</body>
+</html>
