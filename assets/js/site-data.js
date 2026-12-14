@@ -7,7 +7,7 @@ window.siteData = {
       tags: ["AI", "Backend", "Reliability"],
       url: "articles/reliable-ai-backends.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/article-cover.svg",
+      cover: "assets/img/covers/reliable-ai-backends.svg",
       date: "2026-12-14",
       readTime: "8 min read"
     },
@@ -18,7 +18,7 @@ window.siteData = {
       tags: ["RAG", "Search", "Data"],
       url: "articles/production-rag-systems.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/article-cover.svg",
+      cover: "assets/img/covers/production-rag-systems.svg",
       date: "2026-11-18",
       readTime: "7 min read"
     },
@@ -29,7 +29,7 @@ window.siteData = {
       tags: ["Agents", "Workflows", "Reliability"],
       url: "articles/agentic-workflows.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/article-cover.svg",
+      cover: "assets/img/covers/agentic-workflows.svg",
       date: "2026-10-06",
       readTime: "8 min read"
     },
@@ -40,7 +40,7 @@ window.siteData = {
       tags: ["Inference", "Platform", "SRE"],
       url: "articles/ai-inference-platform.html",
       linkLabel: "Read article",
-      cover: "assets/img/covers/article-cover.svg",
+      cover: "assets/img/covers/ai-inference-platform.svg",
       date: "2026-08-21",
       readTime: "7 min read"
     }
