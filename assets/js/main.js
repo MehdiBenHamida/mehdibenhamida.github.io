@@ -24,15 +24,8 @@
     { key: "calendar", label: "Book a meeting", url: "https://calendar.app.google/GiaZzt1keA8A7Rp9A" }
   ];
 
-  function setupFooterSocial() {
-    var footerInner = document.querySelector(".footer-inner");
-    if (!footerInner) {
-      return;
-    }
-
-    var social = document.createElement("div");
-    social.className = "footer-social";
-    social.innerHTML = SOCIAL_LINKS.map(function (link) {
+  function socialLinks(links) {
+    return links.map(function (link) {
       var isExternal = link.url.indexOf("http") === 0;
       var attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
       return (
@@ -41,7 +34,24 @@
         "</a>"
       );
     }).join("");
+  }
 
+  function setupSocialLinks() {
+    var profiles = document.querySelector(".profile-links");
+    if (profiles) {
+      profiles.innerHTML = socialLinks(SOCIAL_LINKS.filter(function (link) {
+        return link.key === "github" || link.key === "linkedin";
+      }));
+    }
+
+    var footerInner = document.querySelector(".footer-inner");
+    if (!footerInner) {
+      return;
+    }
+
+    var social = document.createElement("div");
+    social.className = "footer-social";
+    social.innerHTML = socialLinks(SOCIAL_LINKS);
     var existingLink = footerInner.querySelector("a");
     if (existingLink) {
       footerInner.insertBefore(social, existingLink);
@@ -57,8 +67,6 @@
 
     if (pathName.indexOf("/articles/") !== -1) {
       currentSection = "articles";
-    } else if (pathName.indexOf("/portfolio/") !== -1) {
-      currentSection = "portfolio";
     } else if (pathName.indexOf("/books/") !== -1) {
       currentSection = "books";
     }
@@ -121,6 +129,7 @@
       return;
     }
 
+    toggle.setAttribute("aria-label", "Navigation menu");
     toggle.addEventListener("click", function () {
       var isExpanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!isExpanded));
@@ -224,7 +233,7 @@
 
   markCurrentPage();
   setupThemeToggle();
-  setupFooterSocial();
+  setupSocialLinks();
   setupMobileNavigation();
   setupResumePrint();
   renderCollections();

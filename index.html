@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mehdi Ben Hamida | Software Engineer</title>
+  <title>Mehdi Ben Hamida | Senior Software Engineer</title>
   <meta
     name="description"
-    content="Professional website of Mehdi Ben Hamida, software engineer focused on backend systems, architecture, and reliable product delivery."
+    content="Mehdi Ben Hamida, senior software engineer in Paris. Eight years and counting building backend systems, from telephony at Gorgias to AI services at Mindee."
   />
   <link rel="stylesheet" href="assets/css/styles.css" />
   <script>(function(){try{var t=localStorage.getItem('theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
@@ -32,126 +32,92 @@
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero page-shell">
+  <main id="main" class="page-shell">
+    <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">Software engineer</p>
-        <h1>Designing backend systems that stay reliable as products grow.</h1>
+        <p class="eyebrow">Senior Software Engineer</p>
+        <h1>Mehdi<br /> Ben Hamida<span>.</span></h1>
         <p class="lead">
-          I am Mehdi Ben Hamida, a software engineer with 8+ years of experience building
-          REST-based systems, event-driven services, and product-focused backend platforms.
-          My work spans Python, FastAPI, Flask, PostgreSQL, SQLAlchemy, microservices,
-          and production architecture for high-impact teams.
+          I&rsquo;ve spent <strong>8+ years</strong> building backend systems. Today I build
+          Python services for AI products at <strong>Mindee</strong>. Before that, I led the
+          overhaul of the phone system at <strong>Gorgias</strong>.
         </p>
         <div class="hero-actions">
-          <a class="button button-primary" href="resume.html">View resume</a>
-          <a class="button button-secondary" href="contact.html">Get in touch</a>
+          <a class="button button-primary" href="contact.html">
+            Get in touch
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+          </a>
+          <a class="text-link" href="resume.html">View resume</a>
+          <div class="profile-links"></div>
         </div>
       </div>
-      <aside class="hero-panel">
-        <img
-          class="profile-photo"
-          src="assets/img/profile-picture.jpg"
-          alt="Portrait of Mehdi Ben Hamida"
-        />
-        <dl class="fact-list">
-          <div>
-            <dt>Focus</dt>
-            <dd>Backend engineering, architecture, product delivery</dd>
-          </div>
-          <div>
-            <dt>Primary stack</dt>
-            <dd>Python, FastAPI, Flask, PostgreSQL, SQLAlchemy</dd>
-          </div>
-          <div>
-            <dt>Ways of working</dt>
-            <dd>DDD, microservices, event-driven systems, mentoring</dd>
-          </div>
-        </dl>
-      </aside>
+      <figure class="portrait">
+        <img src="assets/img/portrait.webp" width="1060" height="1130" alt="Mehdi Ben Hamida" fetchpriority="high" />
+        <figcaption>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+          </svg>
+          Paris, France
+        </figcaption>
+      </figure>
     </section>
 
-    <section class="page-shell section-block">
-      <div class="section-heading">
-        <p class="eyebrow">About my work</p>
-        <h2>Building systems with strong foundations and clear business value.</h2>
-      </div>
-      <div class="feature-grid">
-        <article class="info-card">
-          <h3>Backend systems</h3>
-          <p>
-            I build APIs and services that emphasize clarity, maintainability, and operational
-            reliability from the first iteration to production scale.
-          </p>
-        </article>
-        <article class="info-card">
-          <h3>Architecture decisions</h3>
-          <p>
-            My approach combines pragmatic design, domain modeling, and event-driven patterns to
-            keep systems flexible without adding unnecessary complexity.
-          </p>
-        </article>
-        <article class="info-card">
-          <h3>Execution and collaboration</h3>
-          <p>
-            I work closely with product and engineering teams to translate business needs into
-            well-scoped technical solutions, while mentoring peers and improving code quality.
-          </p>
-        </article>
-      </div>
+    <section class="home-section" aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ol class="timeline">
+        <li>
+          <h3>Mindee</h3>
+          <span>Apr 2023 &mdash; Present</span>
+          <p class="role">Senior Software Engineer</p>
+          <p>I build FastAPI services that coordinate requests to OpenAI and Anthropic.
+            I also replaced database lookups for service discovery with an event-driven system.</p>
+        </li>
+        <li>
+          <h3>Gorgias</h3>
+          <span>Oct 2020 &mdash; Mar 2023</span>
+          <p class="role">Software Engineer</p>
+          <p>I led the refactor of the helpdesk&rsquo;s phone system to make calls more reliable
+            and implemented a migration that kept the service online throughout the rollout.</p>
+        </li>
+        <li>
+          <h3>Yootel</h3>
+          <span>Jan 2019 &mdash; Sep 2020</span>
+          <p class="role">Software &amp; Data Engineer</p>
+          <p>I built a central data warehouse, customer dashboards and tools for billing
+            and service configuration.</p>
+        </li>
+        <li>
+          <h3>Integration Objects</h3>
+          <span>Feb 2017 &mdash; Aug 2018</span>
+          <p class="role">Software Engineer</p>
+          <p>I built a platform where teams could put together data mining workflows,
+            run them on a Spark cluster and visualize the results.</p>
+        </li>
+      </ol>
     </section>
 
-    <section class="page-shell section-block">
-      <div class="section-heading">
-        <p class="eyebrow">Website overview</p>
-        <h2>Everything on this site is organized around practical engineering work.</h2>
+    <section class="home-section">
+      <div>
+        <h2>Selected projects</h2>
+        <a class="text-link" href="portfolio.html">Full portfolio</a>
       </div>
-      <div class="overview-grid">
-        <a class="overview-card" href="articles.html">
-          <h3>Articles</h3>
-          <p>Long-form notes on backend engineering, architecture, APIs, and software delivery.</p>
-        </a>
-        <a class="overview-card" href="portfolio.html">
-          <h3>Portfolio</h3>
-          <p>Case studies covering projects, responsibilities, technical choices, and outcomes.</p>
-        </a>
-        <a class="overview-card" href="books.html">
-          <h3>Books</h3>
-          <p>A concise reading list of books that shaped the way I design and reason about systems.</p>
-        </a>
-        <a class="overview-card" href="resume.html">
-          <h3>Resume</h3>
-          <p>A structured HTML resume designed to print cleanly and export to PDF from the browser.</p>
-        </a>
-        <a class="overview-card" href="contact.html">
-          <h3>Contact</h3>
-          <p>Direct links to email, GitHub, LinkedIn, and my scheduling page.</p>
-        </a>
-      </div>
+      <div class="portfolio-list" data-collection="projects" data-limit="2"></div>
     </section>
 
-    <section class="page-shell section-block">
-      <div class="section-heading split-heading">
-        <div>
-          <p class="eyebrow">Latest content</p>
-          <h2>Recent writing, selected work, and reading list.</h2>
-        </div>
-        <a class="text-link" href="portfolio.html">Browse the full portfolio</a>
+    <section class="home-section">
+      <div>
+        <h2>Recent writing</h2>
+        <a class="text-link" href="articles.html">All articles</a>
       </div>
-      <div class="content-stack">
-        <div>
-          <h3 class="subsection-title">Articles</h3>
-          <div class="card-grid" data-collection="articles" data-limit="2"></div>
-        </div>
-        <div>
-          <h3 class="subsection-title">Portfolio</h3>
-          <div class="card-grid" data-collection="projects" data-limit="2"></div>
-        </div>
-        <div>
-          <h3 class="subsection-title">Books</h3>
-          <div class="card-grid" data-collection="books" data-limit="3"></div>
-        </div>
+      <div class="card-grid" data-collection="articles" data-limit="2"></div>
+    </section>
+
+    <section class="home-section">
+      <div>
+        <h2>Bookshelf</h2>
+        <a class="text-link" href="books.html">Reading list</a>
       </div>
+      <div class="portfolio-list" data-collection="books" data-limit="3"></div>
     </section>
   </main>
 
